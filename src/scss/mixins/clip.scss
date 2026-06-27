@@ -1,0 +1,39 @@
+@mixin angle($top_left: 0, $top_right: 0, $bottom_right: 0, $bottom_left: 0) {
+
+    @if $top_left !=0 {
+        $top_left: 0 #{$top_left}, #{$top_left} 0;
+    }
+
+    @else {
+        $top_left: 0 0;
+    }
+
+    @if $top_right !=0 {
+        $top_right: calc(100% - #{$top_right}) 0, 100% #{$top_right};
+    }
+
+    @else {
+        $top_right: 100% 0;
+    }
+
+    @if $bottom_right !=0 {
+        $bottom_right: 100% calc(100% - #{$bottom_right}), calc(100% - #{$bottom_right}) 100%;
+    }
+
+    @else {
+        $bottom_right: 100% 100%;
+    }
+
+    @if $bottom_left !=0 {
+        $bottom_left: #{$bottom_left} 100%, 0 calc(100% - #{$bottom_left});
+    }
+
+    @else {
+        $bottom_left: 0 100%;
+    }
+
+    clip-path: polygon(#{$top_left},
+        #{$top_right},
+        #{$bottom_right},
+        #{$bottom_left});
+}

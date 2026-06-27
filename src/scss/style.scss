@@ -1,23 +1,23 @@
+@forward 'global';
+@forward 'animations';
 
-@import 'animations';
-
-@import 'spacing';
-@import 'utilities';
-@import 'typography';
-@import 'layout';
-@import 'components';
+@forward 'spacing';
+@forward 'utilities';
+@forward 'typography';
+@forward 'layout';
+@forward 'components';
 
 //@import 'cover';
 //@import 'video-bg';
 @import 'hero';
-@import 'about';
+//@import 'about';
 
 
 @import 'portfolio';
-@import 'nav';
-@import 'dialog';
+//@import 'nav';
+//@import 'dialog';
 @import 'contact';
 @import 'footer';
-@import 'loader';
+//@import 'loader';
 @import '@splidejs/vue-splide/css';
 @import '@splidejs/vue-splide/css/core';

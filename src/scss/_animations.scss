@@ -1,192 +1,226 @@
+@use "@/scss/mixins/animate" as *;
+
 @property --gradient-angle {
-  syntax: "<angle>";
-  initial-value: 132deg;
-  inherits: false;
+    syntax: "<angle>";
+    initial-value: 132deg;
+    inherits: false;
 }
+
 :root {
-  --gradient-angle: 132deg;
+    --gradient-angle: 132deg;
 }
-@keyframes show-up{
-    0%{
+
+@keyframes show-up {
+    0% {
         opacity: 0;
         transform: translateY(1rem);
     }
-    100%{
+
+    100% {
         opacity: 1;
         transform: translateY(0);
     }
 }
-@keyframes rotate-in-x{
-    0%{
+
+@keyframes rotate-in-x {
+    0% {
         opacity: 0;
         transform: rotateX(-90deg);
     }
-    100%{
+
+    100% {
         opacity: 1;
         transform: rotateX(0deg);
     }
 }
-@keyframes rotate-in-y{
-    0%{
+
+@keyframes rotate-in-y {
+    0% {
         opacity: 1;
         transform: rotateY(-90deg);
     }
-    100%{
+
+    100% {
         opacity: 1;
         transform: rotateY(0deg);
     }
 }
-    
-@keyframes fade-in{
-    0%{
+
+@keyframes fade-in {
+    0% {
         opacity: 0;
     }
-    100%{
+
+    100% {
         opacity: 1;
     }
 }
-@keyframes scale-in{
-    0%{
+
+@keyframes scale-in {
+    0% {
         transform: scale(0);
         opacity: 0;
     }
-    100%{
+
+    100% {
         transform: scale(1);
         opacity: 1;
     }
 }
-@keyframes scale-in-x{
-    0%{
+
+@keyframes scale-in-x {
+    0% {
         transform: scaleX(0);
         opacity: 0;
     }
-    100%{
+
+    100% {
         transform: scaleX(1);
         opacity: 1;
     }
 }
-@keyframes scale-in-y{
-    0%{
+
+@keyframes scale-in-y {
+    0% {
         transform: scaleY(0);
         opacity: 0;
     }
-    100%{
+
+    100% {
         transform: scaleY(1);
         opacity: 1;
     }
 }
-@keyframes fade-in-out{
-    0%{
-        opacity:  var(--start-opacity, 0);
-    }
-    50%{
-        opacity: var(--end-opacity, 1);
-    }
-    100%{
+
+@keyframes fade-in-out {
+    0% {
         opacity: var(--start-opacity, 0);
     }
-  
+
+    50% {
+        opacity: var(--end-opacity, 1);
+    }
+
+    100% {
+        opacity: var(--start-opacity, 0);
+    }
+
 }
-@keyframes bump{
-    10%{
+
+@keyframes bump {
+    10% {
         transform: translateY(0);
     }
-    60%{
+
+    60% {
         transform: translateY(-30%);
     }
-    95%{
+
+    95% {
         transform: translateY(20%);
     }
-    100%{
-      transform: translateY(0);
+
+    100% {
+        transform: translateY(0);
     }
 }
 
-@keyframes disappear{
-    
-    to{
+@keyframes disappear {
+
+    to {
         opacity: 0;
     }
 }
 
-@keyframes spin-gradient{
-  0%{--gradient-angle: 0deg;}
-  100%{--gradient-angle: 360deg;}
+@keyframes spin-gradient {
+    0% {
+        --gradient-angle: 0deg;
+    }
+
+    100% {
+        --gradient-angle: 360deg;
+    }
 }
 
-@mixin animate($animation){
-    animation-name: $animation;
-    animation-duration: var(--a-duration, 0.4s);
-    animation-timing-function: var(--a-timing, ease-in-out);
-    animation-delay: var(--a-delay, 0s);
-    animation-fill-mode: var(--a-fill, forwards);
-    animation-iteration-count: var(--a-iteration, 1);
-    animation-direction: var(--a-direction, normal);
-}
-.animate{
-    @supports (animation-fill-mode: forwards){
-        
-        @media (prefers-reduced-motion: no-preference){
+
+.animate {
+    @supports (animation-fill-mode: forwards) {
+
+        @media (prefers-reduced-motion: no-preference) {
             opacity: 0;
             --s-delay: 0s;
-            @for $i from 1 through 7{
-                &.delay-#{$i}{
+
+            @for $i from 1 through 7 {
+                &.delay-#{$i} {
                     --a-delay: calc(var(--s-delay) + #{$i  * 0.5s});
                 }
-                &.s-delay-#{$i}{
+
+                &.s-delay-#{$i} {
                     --s-delay: #{$i  * 0.25s};
                 }
             }
-            &.animation-list{
-                @for $i from 1 through 7{
-                    &:nth-child(#{$i}){
+
+            &.animation-list {
+                @for $i from 1 through 7 {
+                    &:nth-child(#{$i}) {
                         --a-delay: calc(var(--s-delay) + #{$i * 0.1s});
                     }
                 }
             }
-            &.from-top{
+
+            &.from-top {
                 transform-origin: top center;
             }
-            &.from-bottom{
+
+            &.from-bottom {
                 transform-origin: bottom center;
             }
-            &.from-left{
+
+            &.from-left {
                 transform-origin: left center;
             }
-            &.from-right{
+
+            &.from-right {
                 transform-origin: right center;
             }
         }
-        
+
     }
 }
-.on-screen{
 
-    @supports (animation-fill-mode: forwards){
-        @media (prefers-reduced-motion: no-preference){
-            
-            .show-up{
+.on-screen {
+
+    @supports (animation-fill-mode: forwards) {
+        @media (prefers-reduced-motion: no-preference) {
+
+            .show-up {
                 @include animate(show-up);
             }
-            .rotate-in-x{
+
+            .rotate-in-x {
                 @include animate(rotate-in-x);
             }
-            .rotate-in-y{
+
+            .rotate-in-y {
                 @include animate(rotate-in-y);
             }
-            .fade-in{
+
+            .fade-in {
                 @include animate(fade-in);
             }
-            .scale-in{
+
+            .scale-in {
                 @include animate(scale-in);
             }
-            .scale-in-x{
+
+            .scale-in-x {
                 @include animate(scale-in-x);
             }
-            .scale-in-y{
+
+            .scale-in-y {
                 @include animate(scale-in-y);
             }
-            
+
         }
     }
 }

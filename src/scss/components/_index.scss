@@ -1,2 +1,7 @@
-
-@import 'clips', 'buttons', 'icons', 'text-components', 'card', 'svg-graph', 'canvas';
+@forward 'clips';
+@forward 'buttons';
+@forward 'icons';
+@forward 'text-components';
+@forward 'card';
+@forward 'svg-graph';
+@forward 'canvas';

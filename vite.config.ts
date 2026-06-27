@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 
 // https://vitejs.dev/config/
@@ -6,13 +7,13 @@ export default defineConfig({
   plugins: [
     vue(),
   ],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `@import "/src/scss/global.scss";`,
-      },
-    }
-  },
+  // css: {
+  //   preprocessorOptions: {
+  //     scss: {
+  //       additionalData: `@forward"/src/scss/global.scss";`,
+  //     },
+  //   }
+  // },
   build: {
     sourcemap: true,
     rollupOptions: {
@@ -37,4 +38,9 @@ export default defineConfig({
       },
     },
   },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url))
+    }
+  }
 })

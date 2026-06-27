@@ -151,6 +151,7 @@ p :where(a) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--ellipsis-lines);
+  line-clamp: var(--ellipsis-lines);
   /* start showing ellipsis when 3rd line is reached */
   white-space: pre-wrap;
   /* let the text wrap preserving spaces */

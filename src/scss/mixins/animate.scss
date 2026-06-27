@@ -1,0 +1,9 @@
+@mixin animate($animation) {
+    animation-name: $animation;
+    animation-duration: var(--a-duration, 0.4s);
+    animation-timing-function: var(--a-timing, ease-in-out);
+    animation-delay: var(--a-delay, 0s);
+    animation-fill-mode: var(--a-fill, forwards);
+    animation-iteration-count: var(--a-iteration, 1);
+    animation-direction: var(--a-direction, normal);
+}
